@@ -273,13 +273,18 @@ The general statement of Russell's theory of definite descriptions is, if you ha
 \section{Identity and trees}
 \label{sec.identity.trees}
 
-Because we have extended QL to include claims of identity, we also need to modify our tree system. Notice that if we do not do so, the system will not be complete. For example, the rules offered in Chapter \ref{ch.QLsoundcomplete} do not provide a way to demonstrate that $Fa, \enot Fb, a{=}b \models \bot$, even though those sentences are obviously inconsistent. Since each of those sentences are atoms or negated atoms in QL, there is nothing to resolve, and there is no contradiction to close the tree. We need to add new rules to deal with identity.
+Because we have extended QL to include claims of identity, we also need to modify our tree system. Notice that if we do not do so, the system will not be complete. For example, the rules offered in Chapter \ref{ch.QLsoundcomplete} do not provide a way to demonstrate that $Fa, \enot Fb, a{=}b \models \bot$, even though those sentences are obviously inconsistent. Since each of those sentences is an atom or negated atom in QL, there is nothing to resolve, and there is no contradiction to close the tree. We need to add new rules to deal with identity. We'll make three modifications: one for new ways to develop branches, one for branch closure, and one for branch completion.
 
-Here is an obvious one:
+\subsection{Developing branches with identity}
+\label{subsec.identity.develop}
 
-\factoidbox{If a branch contains an identity claim \script{a}{=}\script{b} and some sentence \metaA{}, then you may add \metaA{}\substitute{\script{a}}{\script{b}} or \metaA{}\substitute{\script{b}}{\script{a}} to the branch.}
+Here is how we can use identity claims to develop trees:
 
-Recall that `\metaA{}\substitute{\script{a}}{\script{b}}' just means the sentence you get by replacing every `\script{a}' in \metaA{} with `\script{b}'. With this rule, we can easily demonstrate that the set of sentences mentioned above closes:
+\factoidbox{If a branch contains an identity claim \script{a}{=}\script{b} and some sentence \metaA{}, then you may add \metaA{}\substitute{\script{a}}{\script{b}} to the branch.}
+
+Recall that `\metaA{}\substitute{\script{a}}{\script{b}}' just means the sentence you get by replacing every `\script{a}' in \metaA{} with `\script{b}'. Note also that this rule allows name substitution in the specified left-to-right direction. Even though identity is obviously a symmetric relation, our syntactically defined tree rules do not treat \script{a}{=}\script{b} and \script{b}{=}\script{a} alike.
+
+With this rule, we can easily demonstrate that the set of sentences mentioned above closes:
 
 \begin{prooftree}
 {
@@ -296,43 +301,12 @@ to prove={\{Fa, \enot Fb, a{=}b\} \vdash{}\bot}
 
 We will add this rule to our tree system. Notice that it is not a \emph{resolution} rule --- we do not put a check mark next to either sentence referenced. They may be used again.
 
-Since our tree system is supposed to be \emph{complete}, we need to \emph{ensure} that the tree will close; it's not enough that we have a rule that allows that it might. So, as in the case of the general rules discussed in Chapter \ref{ch.QLTrees}, we will also add an additional requirement governing branch completion. What we need is to make sure that we've made enough identity substitutions to demonstrate everything that needs demonstrating. The way we'll do this is by requiring, for every identity claim in the branch, that, for at least one of its directions (left-to-right or right-to-left) the substitution has been performed in that direction on every atomic sentence or negated atomic sentence in the branch.
 
-More precisely stated, an open branch is complete only if, for any identity claim $\script{a}{=}\script{b}$ in the branch, either, for any atomic sentence or negated atomic sentence \metaA{} containing \script{a} in the branch, \metaA{}\substitute{\script{a}}{\script{b}} is in the branch, or, for any atomic sentence or negated atomic sentence \metaA{} containing \script{b} in the branch, \metaA{}\substitute{\script{b}}{\script{a}} is in the branch.
+\subsection{Closing branches with identity}
 
-So, adding this requirement to the definition of branch completion given on page \pageref{branchcompletion.defined}, we get:
+Previously we said that branches only close when they contain some sentence along with its negation. We add one more condition that suffices for branch closure. If any branch contains a sentence of the form $\script{a}{\neq}\script{a}$, then that branch closes. In no model can something be non-identical with itself.
 
-\factoidbox{
-A branch is \define{complete} if and only if either (i) it is closed, or (ii) all of the following conditions are met:
-
-%\begin{enumerate}
-%\item Every resolvable sentence in the branch has been resolved;
-%\item For every general quantified sentence \metaA{} and every name \script{a} in the branch, the \script{a} instance of \metaA{} is in the branch; and
-%\item For every identity claim $\script{a}{=}\script{b}$ in the branch, either:
-%	\begin{enumerate}
-%	\item for every atomic sentence or negated atomic sentence \metaA{} containing \script{a} in the branch, \metaA{}\substitute{\script{a}}{\script{b}} is in the branch, or 
-%	\item for every atomic sentence or negated atomic sentence \metaA{} containing \script{b} in the branch, \metaA{}\substitute{\script{b}}{\script{a}} is in the branch.
-%	\end{enumerate}
-%\end{enumerate}
-
-
-\begin{enumerate}
-\item Every resolvable sentence in the branch has been resolved;
-\item For every general quantified sentence \metaA{} and every name \script{a} in the branch, the \script{a} instance of \metaA{} is in the branch; and
-\item For every identity claim $\script{a}{=}\script{b}$ in the branch, either:
-	\begin{enumerate}
-	\item for every atomic sentence or negated atomic sentence \metaA{} containing \script{a} in the branch, unless \metaA{} is an identity claim $\script{c}{=}\script{d}$, \metaA{}\substitute{\script{a}}{\script{b}} is in the branch, or
-	\item for every atomic sentence or negated atomic sentence \metaA{} containing \script{b} in the branch, unless \metaA{} is an identity claim $\script{c}{=}\script{d}$, \metaA{}\substitute{\script{b}}{\script{a}} is in the branch.
-	\end{enumerate}
-\end{enumerate}
-
-}
-
-
-
-We must also add one more rule to our tree system. Previously we said that branches only close when they contain some sentence along with its negation. We add one more condition that suffices for branch closure. If any branch contains a sentence $\script{a}{\neq}\script{a}$, then that branch closes. In no model can something be non-identical with itself.
-
-Adding this to the rule given on page \pageref{branchclosure.defined}:
+Adding this to the rule given on page \pageref{branchclosure.defined}, we get:
 
 \factoidbox{
 A branch closes if and only if either (i) it contains some sentence \metaA{} along with its negation, \enot\metaA{}, or (ii) it contains, for some name \script{a}, the sentence $\script{a}{\neq}\script{a}$.
@@ -356,7 +330,51 @@ to prove={\{\forall x \: a{=}x, \exists x \: x{\neq}a\} \vdash \bot}
 	]
 \end{prooftree}
 
-We must also take care, when constructing models from completed open branches, to respect identity claims. If for example the sentence $b{=}c$ appears in an open branch, we will not construct a model with two different objects, b and c --- instead, we'll just pick one of them as the object indicated, and assign both names to it. For example, consider this tree:
+
+
+\subsection{Identity and open branch completion}
+\label{subsec.identitycompletion}
+
+Since our tree system is supposed to be \emph{complete}, we need to \emph{ensure} that the tree will close; it's not enough that we have a rule that allows that it might. So, as in the case of the general rules discussed in Chapter \ref{ch.QLTrees}, we will also add an additional requirement governing branch completion. What we need is to make sure that we've made enough identity substitutions to demonstrate everything that needs demonstrating. For example, this shouldn't count as a completed open branch:
+
+
+\begin{prooftree}
+{}
+	[\enot Fb
+	[Fa, grouped
+	[Ga, grouped
+	[a{=}b, grouped
+		[Gb, just={3, 4 {=}}, open]
+	]
+	]
+	]
+	]
+\end{prooftree}
+
+The development on line 5 is a good one, but we can't stop the tree there: in addition to substituting the $a$ with a $b$ in the $Ga$ on line 3, we also need to make the same substitution in the $Fa$ on line 2. That would give us $Fb$, and the tree will close. We need a branch completion rule that ensures that an open branch isn't complete until every necessary substitution has been made. In the example above, since $a{=}b$ and $Fa$ are in the branch, we \emph{could} develop the branch to include $Fb$, at which point the tree will close. Our new open branch completion rule will require that in cases like this, one \emph{must} make that substitution, or else the branch will be incomplete.
+
+It's enough, to ensure completeness, that we make the relevant substitutions in all atoms and negated atoms in the branch. (The branch development rule given in \S\ref{subsec.identity.develop} \emph{allows} the substitution for \emph{any} sentence, but our open branch completion rule will \emph{require} it only for atoms and negated atoms.)
+
+More precisely stated, an open branch is complete only if, for any identity claim $\script{a}{=}\script{b}$ in the branch, for any atomic sentence or negated atomic sentence \metaA{} containing \script{a} in the branch, \metaA{}\substitute{\script{a}}{\script{b}} is in the branch.
+
+So, adding this requirement to the definition of branch completion given on page \pageref{branchcompletion.defined}, we get:
+
+\factoidbox{
+A branch is \define{complete} if and only if either (i) it is closed, or (ii) all of the following conditions are met:
+
+\begin{enumerate}
+\item Every resolvable sentence in the branch has been resolved;
+\item For every general quantified sentence \metaA{} in the branch, at least one instance of \metaA{} is in the branch; and, for every name \script{a} in the branch, the \script{a} instance of \metaA{} is in the branch;
+\item For every identity claim $\script{a}{=}\script{b}$ in the branch, for every atomic sentence or negated atomic sentence \metaA{} containing \script{a} in the branch, \metaA{}\substitute{\script{a}}{\script{b}} is in the branch.
+\end{enumerate}
+
+}
+
+\subsection{Constructing models with identity}
+
+Here is one last supplement to our tree method, having to do with constructing models from completed open branches. If a completed open branch includes any identity claims $\script{a}{=}\script{b}$, the model must satisfy those claims by making $\script{a}$ and $\script{b}$ refer to the same object in the UD. This is a departure from our previous method of constructing models from completed open branches, where we specified an object in the UD for each name in the branch.
+
+If, for example, the sentence $b{=}c$ appears in an open branch, we will not construct a model with two different objects, b and c --- instead, we'll just pick one of them as the object indicated, and assign both names to it. For example, consider this tree:
 
 \begin{prooftree}
 {}
@@ -391,7 +409,44 @@ We must also take care, when constructing models from completed open branches, t
 	]
 \end{prooftree}
 
-We end up with two open branches. We only need one to demonstrate that the root is satisfiable, but it is useful practice to consider both. Let's begin with the shorter open branch to the left, that completes at line 10. Examining that branch, we see three names, $a$, $b$, and $c$, and three atomic sentences concerning the extension of $R$: $Rac$, $Rab$, and $\enot Raa$. Using our previous method for constructing models, we would have posited a three-object UD and related those objects via $R$ in the appropriate way. Now, however, we also have identity claims to consider. There are two identity claims in the branch. $b{=}b$ doesn't tell us anything interesting --- of \emph{course} that object is identical with itself --- but the presence of $c{=}b$ indicates that our model will not include separate objects b and c. We'll only posit one object in the UD for those two names, and another object for $a$. We can pick either letter for the object; let's call it $b$. (Remember, it doesn't matter what kinds of objects we pick for the UD; it could be Reed Richards for all it matters. We typically pick letters because they are easy to keep track of.)
+We end up with two open branches. We only need one to demonstrate that the root is satisfiable, but it is useful practice to consider both. Let's begin with the shorter open branch to the left. Focus in on the atoms and negated atoms in that branch:
+
+\begin{highlightprooftree}
+{}
+	[\forall x (Rax \eif x{=}b), subs={a, b, c}
+	[\exists x Rax, grouped, checked=c
+		[\focusnode{Rac}, just=2 $\exists$
+			[Raa \eif a{=}b, just=1 $\forall$, checked
+			[Rab \eif b{=}b, grouped, just=1 $\forall$, checked
+			[Rac \eif c{=}b, grouped, just=1 $\forall$, checked
+				[\enot Rac, just=6 \eif, close={3, 7}
+				]
+				[\focusnode{c{=}b}
+					[\focusnode{Rab}, just={3, 7 {=}}
+						[\enot Rab, just=5 \eif, close={8, 9}]
+						[\focusnode{b{=}b}
+							[\focusnode{\enot Raa}, just=4 \eif, open
+							]
+							[a{=}b
+%								[Rbb, just={8, 10 =}
+%									[Rbc, just={3, 10 =}, open
+%									]
+%								]
+							]
+						]
+					]
+				]
+			]
+			]
+			]
+		]
+	]
+	]
+\end{highlightprooftree}
+
+
+
+Examining that branch, we see three names, $a$, $b$, and $c$, and three atomic sentences concerning the extension of $R$: $Rac$, $Rab$, and $\enot Raa$. Using our previous method for constructing models, we would have posited a three-object UD and related those objects via $R$ in the appropriate way. Now, however, we also have identity claims to consider. There are two identity claims in the branch. $b{=}b$ doesn't tell us anything interesting --- of \emph{course} that object is identical with itself --- but the presence of $c{=}b$ indicates that our model will not include separate objects b and c. We'll only posit one object in the UD for those two names, and another object for $a$. We can pick either letter for the object; let's call it $b$. (Remember, it doesn't matter what kinds of objects we pick for the UD; it could be Reed Richards for all it matters. We typically pick letters because they are easy to keep track of.)
 
 So the model suggested by the first open branch here is:
 
@@ -408,7 +463,42 @@ So the model suggested by the first open branch here is:
 	\end{tabular}
 \end{partialmodel}
 
-The longer open branch includes additional identity claims. It includes $a{=}b$ and $c{=}b$, which of course implies that all three of these names are names for the same object. So the UD for the model corresponding to the right branch will have only one object, which all three names denote.
+As a second example, let's consider the other, longer completed open branch in the same tree:
+
+\begin{highlightprooftree}
+{}
+	[\forall x (Rax \eif x{=}b), subs={a, b, c}
+	[\exists x Rax, grouped, checked=c
+		[\focusnode{Rac}, just=2 $\exists$
+			[Raa \eif a{=}b, just=1 $\forall$, checked
+			[Rab \eif b{=}b, grouped, just=1 $\forall$, checked
+			[Rac \eif c{=}b, grouped, just=1 $\forall$, checked
+				[\enot Rac, just=6 \eif, close={3, 7}
+				]
+				[\focusnode{c{=}b}
+					[\focusnode{Rab}, just={3, 7 {=}}
+						[\enot Rab, just=5 \eif, close={8, 9}]
+						[\focusnode{b{=}b}
+							[\enot Raa, just=4 \eif, open
+							]
+							[\focusnode{a{=}b}
+								[\focusnode{Rbb}, just={8, 10 =}
+									[\focusnode{Rbc}, just={3, 10 =}, open
+									]
+								]
+							]
+						]
+					]
+				]
+			]
+			]
+			]
+		]
+	]
+	]
+\end{highlightprooftree}
+
+This branch includes both $a{=}b$ and $c{=}b$, which implies that all three of these names are names for the same object. So the UD for the model corresponding to the right branch will have only one object, which all three names denote.
 
 \begin{partialmodel}
 	UD & \{a\}\\
@@ -424,8 +514,16 @@ The longer open branch includes additional identity claims. It includes $a{=}b$ 
 
 It is sometimes helpful, for an intuitive grip on what is going on in these trees, to think about an English translation alongside the formalisms. For example, suppose that $Rxy$ is interpreted as `$x$ loves $y$'. Line 1 of the tree says that person $a$ loves at most one person; line 2 says that $a$ loves at least one person. The tree demonstrates two ways that might be: the one and only person $a$ loves could be $a$, or it could be someone else.
 
-
 \practiceproblems
+
+
+\solutions
+\problempart
+\label{pr.QL-ID-constructmodel}
+Use the completed open branch in the tree given in the final tree in \S\ref{subsec.identitycompletion} to construct a model that satisfies its root.
+
+
+
 
 \solutions
 \problempart
@@ -586,3 +684,20 @@ is consistent.
 \item Worf is the only Klingon in Starfleet. Everyone in Starfleet is brave. All brave Klingons are warriors. Therefore, there is exactly one brave warrior in Starfleet.
 \item Every person likes every kind of sandwich that is tasty. Jack is a person. Jack likes exactly one kind of sandwich. Therefore, no more than one kind of sandwich is tasty.
 \end{earg}
+
+
+
+\begin{genaipractice}[]
+\item Give me English sentences involving phrases like ``only'', ``no one else'', ``everyone except'', and ``someone other than''. Ask me to translate them into QL with identity. Present one sentence at a time and check my answer.
+
+\item Give me English sentences making claims about quantities, such as ``at least two'', ``at most two'', ``exactly two'', and ``exactly three''. Ask me to translate them into QL with identity and explain how the identity claims ensure that the right number of objects are involved.
+
+\item Give me English sentences containing definite descriptions, such as ``the student who passed the exam'', and ask me to translate them into QL using Russell's theory of definite descriptions. After I answer, check separately whether my translation expresses existence, uniqueness, and the property attributed to the object.
+
+\item Give me some identity claims together with atomic and negated atomic QL sentences. Ask me to replace each name with the representative of its identity group and determine whether the resulting sentences reveal a contradiction.
+
+\item Give me lists of atoms, negated atoms, identity claims, and negated identity claims that could occur on a completed open branch. Ask me to construct a model that satisfies them, making sure that names identified on the branch are assigned the same referent.
+
+\item Give me sets of QL sentences involving identity and ask me whether I can construct a model satisfying them. Present one set at a time. If I think the set is inconsistent, ask me to explain which identity claims and predicate claims create the conflict.
+
+\end{genaipractice}

@@ -344,7 +344,7 @@ to prove={\{\forall x \: a{=}x, \exists x \: x{\neq}a\} \vdash \bot}
 \subsection{Identity and open branch completion}
 \label{subsec.identitycompletion}
 
-Since our tree system is supposed to be \emph{complete}, we need to \emph{ensure} that the tree will close; it's not enough that we have a rule that allows that it might. So, as in the case of the general rules discussed in Chapter \ref{ch.QLTrees}, we will also add an additional requirement governing branch completion. What we need is to make sure that we've made enough identity substitutions to demonstrate everything that needs demonstrating. For example, this shouldn't count as a completed open branch:
+Since our tree system is supposed to be \emph{complete}, if the root of a tree is unsatisfiable, we need to \emph{ensure} that the tree will close; it's not enough that we have a rule that allows that it might. So, as in the case of the general rules discussed in Chapter \ref{ch.QLTrees}, we will also add an additional requirement governing branch completion. What we need is to make sure that we've made enough identity substitutions to demonstrate everything that needs demonstrating. For example, this shouldn't count as a completed open branch:
 
 
 \begin{prooftree}
@@ -811,11 +811,11 @@ is consistent.
 %\extension{R} &\{\ntuple{Sally, Harry}\}\\
 %\referent{a} & Harry
 %\end{partialmodel}
-\item\ Show that $\{\forall x\forall y\forall z(x{=}y \eor y{=}z \eor x{=}z),
+\item Show that $\{\forall x\forall y\forall z(x{=}y \eor y{=}z \eor x{=}z),
 \exists x\exists y\ x{\neq} y\}$ is consistent.
 %There are no predicates or constants, so we only need to give a UD.
 %Any UD with 2 members will do.
-\item\ Show that $\{\forall x\forall y\ x{=}y, \exists x\ x {\neq} a\}$ is inconsistent.
+\item Show that $\{\forall x\forall y\ x{=}y, \exists x\ x {\neq} a\}$ is inconsistent.
 %We need to show that it is impossible to construct a model in which these are both true. Suppose $\exists x\ x {\neq} a\$ is true in a model. There is something in the universe of discourse that is \emph{not} the referent of $a$. So there are at least two things in the universe of discourse: \referent{a} and this other thing. Call this other thing \metaB{}--- we know $a {\neq} \metaB{}$. But if $a {\neq} \metaB{}$, then $\forall x\forall y\ x=y$ is false. So the first sentence must be false if the second sentence is true is true. As such, there is no model in which they are both true. Therefore, they are inconsistent.
 \item Show that $\exists x (x {=} h \eand x {=} i)$ is contingent.
 \item Show that \{$\exists x\exists y(Zx \eand Zy \eand x{=}y)$, $\enot Zd$, $d{=}s$\} is consistent.

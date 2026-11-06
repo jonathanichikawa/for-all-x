@@ -2815,7 +2815,7 @@ $\models \forall x \exists y \: x{=}y$ is true.
 \end{partialmodel}
  \end{groupitems}
 
-This infinite tree describes a model with an infinite UD. Since there are no predicates we needn't provide any extensions. Note that a two-object domain would also have sufficed to satisfy the root, even though the tree was not complete after line 3, since we hadn't taken the $b$ instance of the negated existential. The tree will be infinite since at line 6 we would take the $c$ instance from line 1, etc.
+This infinite tree describes a model with an infinite UD. Since there are no predicates, we needn't provide any extensions. Note that a two-object domain would also have sufficed to satisfy the root, even though the tree was not complete after line 3, since we hadn't taken the $b$ instance of the negated existential. The tree will be infinite since at line 6 we would take the $c$ instance from line 1, etc.
  
 \item \begin{groupitems}
 $\exists x \forall y \: x{=}y \models \forall x \forall y (Rxy \eiff Ryx)$ is true.
@@ -2829,14 +2829,14 @@ $\exists x \forall y \: x{=}y \models \forall x \forall y (Rxy \eiff Ryx)$ is tr
 			[\enot (Rbc \eiff Rcb), checked, just=4 \enot $\forall$, grouped
 				[a{=}b, just=3 $\forall$
 				[a{=}c, just=3 $\forall$, grouped
-					[\enot (Rac \eiff Rca), just={5, 6 =}
-						[\enot (Raa \eiff Raa), just={8, 7 =}, checked, grouped
-							[Raa, just=9 \enot\eiff
-							[\enot Raa, grouped, close={10, 11}
+					[b{=}c, just={6, 7 =}
+						[\enot (Rcc \eiff Rcc), just={5, 8 =}, checked
+							[Rcc, just=9 \enot\eiff
+							[\enot Rcc, grouped, close={10, 11}
 							]
 							]
-							[Raa
-							[\enot Raa, grouped, close={10, 11}
+							[Rcc
+							[\enot Rcc, grouped, close={10, 11}
 							]
 							]
 						]
@@ -2849,6 +2849,7 @@ $\exists x \forall y \: x{=}y \models \forall x \forall y (Rxy \eiff Ryx)$ is tr
 ]
 ]
 \end{prooftree}
+
  \end{groupitems}
 
 \item  \begin{groupitems} 
@@ -2874,19 +2875,19 @@ $\models \enot \forall x \forall y \forall z [(Axy \eand Azx \eand y{=}z) \eif A
 ]
 \end{prooftree}
 \end{groupitems}
-This tree is complete. Three open branches describe these two models:
+This tree is complete. There are three open branches. The left two branches both describe this model:
 
-\begin{multicols}{2}
 \begin{partialmodel}
 UD & \{a\}\\
 \extension{A} & $\emptyset$
 \end{partialmodel}
 
+The right branch gives this alternate model:
+
 \begin{partialmodel}
 UD & \{a\}\\
 \extension{A} & \{\ntuple{a, a}\}
 \end{partialmodel}
-\end{multicols}
 
 \item \begin{groupitems} 
 $\forall x \forall y \: x{=}y \models \exists x Fx \eiff \forall x Fx$ is true.
@@ -2901,7 +2902,7 @@ $\forall x \forall y \: x{=}y \models \exists x Fx \eiff \forall x Fx$ is true.
 		[\enot Fb, grouped, just=\enot $\forall$: notall, name=nfb
 			[\forall y \: a{=}y, subs={b}, just=1 $\forall$, name=ally
 				[a{=}b, just=$\forall$: ally, name=ab, grouped
-					[\enot Fa, name=c2, close={7, 11}, just={=: ab, nfb}
+					[Fb, name=c2, close={8, 11}, just={=: ab, c1}
 					]
 				]
 			]
@@ -2973,7 +2974,7 @@ $\forall x (x{=}a \eor x{=}b), Ga \eiff \enot Gb \models \enot \exists x \exists
 									]
 									[c{=}b]
 								]
-					]Raa
+					]
 					]
 					]
 				]
@@ -3059,9 +3060,8 @@ $\exists x \exists y Dxy \models \forall x_{1} \forall x_{2} \forall x_{3} \fora
 [\enot d{\neq}e, just=10 \enot\eif
 [\enot Dcf, grouped
 [d{=}e, just=13 \enot\enot, name=ee
-[Ddf, just={=: def, ee}
 [Dce, just={=: dcd, ee}, grouped, open
-]]]]]]]]]]]]]]]]]
+]]]]]]]]]]]]]]]]
 \end{prooftree}
 \end{groupitems}
 
@@ -3081,7 +3081,7 @@ $Dxy$        & \textbf{a} & \textbf{b} & \textbf{c} & \textbf{d} & \textbf{f} \\
 \textbf{a} & -          & 1          & -          & -          & -          \\
 \textbf{b} & -          & -          & -          & -          & -          \\
 \textbf{c} & -          & -          & -          & 1          & 0          \\
-\textbf{d} & -          & -          & -          & -          & 1          \\
+\textbf{d} & -          & -          & -          & -          & -          \\
 \textbf{f} & -          & -          & -          & -          & -         
 \end{tabular}
 \end{partialmodel}
